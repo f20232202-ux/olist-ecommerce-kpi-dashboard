@@ -1,0 +1,23 @@
+area,check,result,status,note
+Reconciliation,"No duplicate orders, no orphan items or payments","99,441 orders; 0 orphan items; 0 orphan payments",PASS,
+Reconciliation,"Weekly KPI table equals source (revenue, units)","Revenue 13,312,577.43 vs 13,312,577.43; units 110,429 vs 110,429",PASS,
+Reconciliation,Payments vs items plus freight (whole dataset),"Gap 165,318.88; explained 165,318.88 (matched orders 2,870.39; orders without items 162,591.95; items without payment -143.46)",EXPLAINED,Gap is mostly payments on cancelled or unavailable orders with no items. Revenue uses item prices.
+Freshness,Latest date in orders,2018-10-17 (0 days behind newest feed),PASS,
+Freshness,Latest date in order_items,2018-09-03 (44 days behind newest feed),FLAG,Feed ends early; analysis window stops at 19 Aug 2018
+Freshness,Latest date in order_payments,2018-10-17 (0 days behind newest feed),PASS,
+Freshness,Latest date in order_reviews,2018-08-31 (47 days behind newest feed),FLAG,Feed ends early; analysis window stops at 19 Aug 2018
+Freshness,Daily order volume collapse,Falls below 20% of normal on 2018-08-28,FLAG,Volume thins from 22 Aug 2018. As-of date set to 19 Aug 2018 (last normal week).
+Anomaly (weekly revenue),Week of 2017-02-06,"Revenue 77,774 = 1.90x prior 8-week median",EXPLAINED,Early growth from a small base
+Anomaly (weekly revenue),Week of 2017-03-13,"Revenue 95,063 = 1.48x prior 8-week median",EXPLAINED,Early growth from a small base
+Anomaly (weekly revenue),Week of 2017-08-28,"Revenue 181,636 = 1.55x prior 8-week median",EXPLAINED,"Driven by the 'computers' category: R$ 51,900 that week vs R$ 0 in the prior 4 weeks (about 29% of the week's revenue and 24% of the category's 19-month revenue). Items priced R$ 500 or more rose from about 26 to 71. The category has sold since Jan 2017 (9 sellers), so this was a one-week burst, not a launch. Who sold the items that week is not known."
+Anomaly (weekly revenue),Week of 2017-11-20,"Revenue 405,241 = 2.71x prior 8-week median",EXPLAINED,Black Friday week (genuine event)
+Anomaly (weekly revenue),Week of 2017-11-27,"Revenue 267,373 = 1.71x prior 8-week median",EXPLAINED,Black Friday aftermath
+Anomaly (weekly revenue),Week of 2017-12-25,"Revenue 101,395 = 0.56x prior 8-week median",EXPLAINED,Christmas week (seasonal)
+Anomaly (weekly revenue),Week of 2018-05-21,"Revenue 133,585 = 0.57x prior 8-week median",UNVERIFIED,Possibly the late-May 2018 truckers' strike; not verified in this data
+Anomaly (monthly rate),2017-11 dissatisfaction_pct,16.57 (robust z = 3.3),EXPLAINED,Late deliveries rose in the same months (14-21% late vs 1-8% normally); late orders are about 5-6x more likely to get a 1-2 star review. Root cause of the delays not in this data.
+Anomaly (monthly rate),2018-02 dissatisfaction_pct,19.38 (robust z = 5.0),EXPLAINED,Late deliveries rose in the same months (14-21% late vs 1-8% normally); late orders are about 5-6x more likely to get a 1-2 star review. Root cause of the delays not in this data.
+Anomaly (monthly rate),2018-03 dissatisfaction_pct,21.17 (robust z = 6.1),EXPLAINED,Late deliveries rose in the same months (14-21% late vs 1-8% normally); late orders are about 5-6x more likely to get a 1-2 star review. Root cause of the delays not in this data.
+Anomaly (monthly rate),2017-02 conversion_pct,92.87 (robust z = -4.2),UNVERIFIED,Lower early-2017 delivery completion; cause not tested
+Simulation,Warm-up weeks excluded from inventory KPIs,First 4 weeks,EXPLAINED,Opening stock was set too high for the first week of the simulated ledger
+Simulation,Low-volume category-weeks flagged,"508 of 2,352",EXPLAINED,Days of inventory is unreliable when weekly sales are tiny
+Anomaly (cause),"Why deliveries were late in Nov 2017, Feb 2018 and Mar 2018","Late share 14.1%, 15.9%, 21.1%",UNEXPLAINED,"Nov 2017 follows Black Friday volume (plausible, untested). Feb-Mar 2018 cause unknown."

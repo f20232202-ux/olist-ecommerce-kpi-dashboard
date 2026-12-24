@@ -1,0 +1,7 @@
+step,line,amount_brl
+1,Item price + freight (order_items),15843553.24
+2,Matched orders: net extra paid,2870.39
+3,Payments on orders without items,162591.95
+4,Items on orders without payment,-143.46
+5,Payments total (order_payments),16008872.12
+6,Unexplained difference,0.0

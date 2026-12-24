@@ -1,0 +1,12 @@
+KPI,Definition,Formula,Grain,Source tables,Data status,Caveat
+Revenue,"Item price of sold items, excluding freight",SUM(price) where is_sale = 1,day / week / category,"order_items, orders",Real,In Brazilian reais. Cancelled orders excluded.
+Orders,Distinct orders with at least one sold item,COUNT(DISTINCT order_id) where is_sale = 1,day / week / category,"order_items, orders",Real,"Unavailable orders have no items, so they appear only in the stock-out rate."
+Average order value,Revenue per order,Revenue / Orders,week / category,"order_items, orders",Real,Excludes freight.
+Rate of sale,Units sold per day,COUNT of sold item rows / days in period,week / category,order_items,Real,"One item row = one unit, because Olist has no quantity column."
+Sell-through %,Share of available stock that sold in the period,Units sold / (opening stock + units received),week / category,Simulated stock ledger + order_items,Simulated,Olist has no stock data. Stock levels are generated from real sales and labelled simulated.
+Days of inventory,How many days current stock will last at the recent sales pace,Closing stock / rate of sale (trailing 28-day average),week / category,Simulated stock ledger + order_items,Simulated,Depends on simulated stock levels.
+Order-to-delivery conversion,Share of placed orders that were delivered,Orders with a delivery date / orders placed,month,orders,Real (fulfilment proxy),"Not visit-to-purchase conversion, because Olist has no website traffic. Recent orders may still be in transit when data ends."
+Dissatisfaction rate (returns proxy),Share of reviewed delivered orders with a 1 or 2 star review,Delivered orders with review score <= 2 / delivered orders with a review,month / category,"orders, order_reviews",Proxy,Not a return. Uses the latest review per order. About 768 orders have no review.
+Cancellation rate,Share of placed orders that were cancelled,Orders with status canceled / orders placed,month,orders,Real,Cancellations can happen after items are recorded.
+Stock-out rate,Share of placed orders that were unavailable,Orders with status unavailable / orders placed,month,orders,Real signal,Unavailable orders are the closest thing in the data to a stock-out.
+Late delivery rate,Share of delivered orders that arrived after the estimated delivery date,Delivered orders with delivery date > estimated date / delivered orders,month,orders,Real,Strongest driver of low reviews in this data; late orders get 1-2 star reviews about 5-6x more often.
